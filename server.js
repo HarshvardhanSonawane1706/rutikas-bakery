@@ -3,7 +3,8 @@ const express = require('express');
 const cors = require('cors');
 const bodyParser = require('body-parser');
 // REPLACE THIS WITH YOUR REAL SECRET KEY (sk_test_...)
-const stripe = require('stripe')('sk_test_51SfhuFFNJDJx2yz6HuhgvJEKmhS46w0pEFyy1pTF4JREj56SqcToWfg7s8wkZNUnX6KfbDFi0s5E8jOvda1kkmIC0047L0idQN'); 
+// GOOD: Safe for GitHub
+const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 
 const app = express();
 app.use(express.static('public')); 
